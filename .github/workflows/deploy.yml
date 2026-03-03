@@ -1,64 +1,13 @@
-name: Deploy to GitHub Pages
-
+# This workflow is disabled as static.yml is the active workflow.
+name: Disabled - legacy deploy
 on:
-  push:
-    branches:
-      - master
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.2'
-
-      - name: Cache Composer dependencies
-        uses: actions/cache@v4
-        with:
-          path: vendor
-          key: composer-${{ hashFiles('composer.json', 'composer.lock') }}
-          restore-keys: composer-
-
-      - name: Install Composer dependencies
-        run: composer install --no-interaction --prefer-dist
-
-      - name: Cache generated API files
-        id: cache-api
-        uses: actions/cache@v4
-        with:
-          path: static/api
-          key: api-${{ hashFiles('data/**', 'generate.php', 'src/**') }}
-
-      - name: Generate static API files
-        if: steps.cache-api.outputs.cache-hit != 'true'
-        run: php generate.php
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./static
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Deploy
+        run: echo 'Deploying...'
